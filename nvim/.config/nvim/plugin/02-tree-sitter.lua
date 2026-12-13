@@ -1,3 +1,6 @@
+-- vim.pack.add({
+--      { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+-- })
 -- run :TSUpdate when nvim-treesitter plugin is updated
 vim.api.nvim_create_autocmd("PackChanged", {
     callback = function(ev)
@@ -8,11 +11,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
         end
     end,
 })
-
--- vim.pack.add({
---     { src = "https://github.com/nvim-lua/plenary.nvim" },
---     { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
--- })
 
 local ts_filetypes = {
     "bash",
@@ -35,14 +33,3 @@ local ts_filetypes = {
 
 -- install parsers
 require("nvim-treesitter").install(ts_filetypes)
-
--- PICO-8
-table.insert(ts_filetypes, "pico8")
-table.insert(ts_filetypes, "pico8lua")
-vim.treesitter.language.register("lua", "pico8")
-vim.treesitter.language.register("lua", "pico8lua")
-
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = ts_filetypes,
-    callback = function() vim.treesitter.start() end,
-})

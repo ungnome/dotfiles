@@ -1,0 +1,10 @@
+vim.lsp.enable({
+    "terraformls",
+    "lua_ls",
+    "gopls",
+    "jsonls",
+    "yamlls",
+    "bashls",
+    "ruff",
+    "tombi",
+})

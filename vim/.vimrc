@@ -4,8 +4,9 @@ set autoindent
 set smartindent
 set shiftwidth=4
 set tabstop=4
+set softtabstop=4
 set shiftround
-set expandtab 
+set noexpandtab 
 
 " -- cursor and position indicators --
 set cursorline
@@ -13,7 +14,6 @@ set colorcolumn=100
 set mouse=a
 set number
 set relativenumber
-
 
 " -- context --
 set scrolloff=10
@@ -43,7 +43,6 @@ set splitright
 " -- colors -- 
 set termguicolors
 
-
 " -- keymaps --
 " move up and down by display lines, handles wrapped lines better
 nnoremap j gj
@@ -53,8 +52,7 @@ nnoremap <C-h> <C-w>h
 nnoremap <C-l> <C-w>l
 nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
-" clear search highlights with ESC 
-nnoremap <silent> <esc> :noh<cr><esc>
+
 " ALT+[h,j,k,l] to resize windows in normal mode
 nnoremap <A-l> <C-w><
 nnoremap <A-h> <C-w>>
@@ -71,6 +69,14 @@ nnoremap <A-j> <C-w>-
 "   Ps = 4  -> steady underline.
 "   Ps = 5  -> blinking bar (xterm).
 "   Ps = 6  -> steady bar (xterm).
-let &t_SI = "\e[6 q"
-let &t_EI = "\e[2 q"
+let &t_SI = "\e[1 q"
+let &t_EI = "\e[1 q"
 
+" -- enable editorconfig
+if has("packages") && v:version > 901 || v:version == 900 && has("patch1799")
+	packadd editorconfig
+endif
+
+" -- only show cursorline on active buffer --
+:autocmd BufEnter * :set cursorline
+:autocmd BufLeave * :set nocursorline

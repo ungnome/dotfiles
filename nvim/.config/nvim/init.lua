@@ -63,12 +63,8 @@ if nv.major >= 0 and nv.minor >= 11 then opt.winborder = "single" end
 if not vim.env.SSH_TTY then
     vim.pack.add({
         { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
-        { src = "https://github.com/nvim-lua/plenary.nvim" },
         { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
         { src = "https://github.com/neovim/nvim-lspconfig" },
-        { src = "https://github.com/mason-org/mason.nvim" },
-        { src = "https://github.com/mason-org/mason-lspconfig.nvim" },
-        { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
         { src = "https://github.com/stevearc/conform.nvim" },
         { src = "https://github.com/nvim-mini/mini.nvim" },
         { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.x") },
@@ -127,8 +123,8 @@ map("n", "<leader>x", vim.diagnostic.open_float, { desc = "Show Diagnostics" })
 -------------------------------------------------------------------------------
 vim.filetype.add({
     extension = {
-        p8 = "pico8",
-        p8lua = "pico8lua",
+        p8 = "pico-8",
+        p8l = "pico-8-lua",
         sls = "saltstack",
         tf = "terraform",
     },
@@ -164,3 +160,7 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     pattern = "*.tf",
     command = "setlocal commentstring=#%s; | set ft=terraform",
 })
+
+-- Only show cursorline in active split
+vim.api.nvim_create_autocmd("BufEnter", { pattern = "*", command = "set cursorline" })
+vim.api.nvim_create_autocmd("BufLeave", { pattern = "*", command = "set nocursorline" })
