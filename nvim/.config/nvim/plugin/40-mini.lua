@@ -25,6 +25,9 @@ local miniclue = require("mini.clue")
 miniclue.setup({
     window = {
         delay = 500,
+        config = {
+            width = "auto",
+        },
     },
     triggers = {
         -- Leader triggers
