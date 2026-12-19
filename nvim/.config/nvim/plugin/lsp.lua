@@ -7,4 +7,5 @@ vim.lsp.enable({
     "bashls",
     "ruff",
     "tombi",
+    "ty"
 })
