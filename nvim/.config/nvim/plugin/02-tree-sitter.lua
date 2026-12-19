@@ -33,3 +33,4 @@ local ts_filetypes = {
 
 -- install parsers
 require("nvim-treesitter").install(ts_filetypes)
+
